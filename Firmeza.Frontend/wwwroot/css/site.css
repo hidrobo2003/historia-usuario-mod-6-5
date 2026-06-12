@@ -1,0 +1,178 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --border: #dbe3ee;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #0f4c81;
+  --primary-dark: #0b3a63;
+  --success-bg: #e8f7ef;
+  --warning-bg: #fff4db;
+  --danger-bg: #fee2e2;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-header {
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+  padding: 1.25rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.mini-stat,
+.summary-box,
+.receipt-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  width: min(100%, 380px);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  padding: 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+.product-name {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.product-sku,
+.product-stock,
+.product-description,
+.text-secondary {
+  color: var(--muted);
+}
+
+.product-actions {
+  margin-top: auto;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cart-table {
+  min-height: 260px;
+}
+
+.cart-row-name {
+  font-weight: 600;
+}
+
+.cart-row-sku {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.qty-input {
+  width: 92px;
+  margin-inline: auto;
+}
+
+.alert-stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.auth-switch {
+  background: #fff;
+  border-color: var(--border);
+}
+
+.status-pill {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.875rem;
+}
+
+.status-success {
+  background: var(--success-bg);
+  border-color: #b7e4c7;
+}
+
+.status-warning {
+  background: var(--warning-bg);
+  border-color: #f1c46b;
+}
+
+.status-danger {
+  background: var(--danger-bg);
+  border-color: #f1b0b7;
+}
+
+@media (max-width: 991.98px) {
+  .search-form {
+    width: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .panel {
+    padding: 1rem;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}

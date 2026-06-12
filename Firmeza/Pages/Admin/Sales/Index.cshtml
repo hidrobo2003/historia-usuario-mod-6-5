@@ -1,0 +1,78 @@
+@page
+@model Firmeza.Pages.Admin.Sales.IndexModel
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<div class="page-card mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h1 class="h3 mb-1">Ventas</h1>
+            <div class="muted">Consulta de operaciones registradas.</div>
+        </div>
+        <div class="actions">
+            <a class="btn btn-primary" asp-page="./Create">Nueva venta</a>
+            <span class="badge text-bg-primary">Total: @Model.TotalSales</span>
+            <span class="badge text-bg-secondary">Facturado: @Model.TotalAmount.ToString("N2")</span>
+        </div>
+    </div>
+</div>
+
+<div class="page-card mb-3">
+    <form method="get" class="filters">
+        <div>
+            <label asp-for="SearchTerm" class="form-label">Buscar</label>
+            <input asp-for="SearchTerm" class="form-control" placeholder="Número o cliente" />
+        </div>
+        <div>
+            <label asp-for="Status" class="form-label">Estado</label>
+            <select asp-for="Status" class="form-select">
+                <option value="">Todos</option>
+                <option value="Draft">Borrador</option>
+                <option value="Confirmed">Confirmada</option>
+                <option value="Cancelled">Cancelada</option>
+            </select>
+        </div>
+        <div class="align-self-end">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a asp-page="./Index" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+    </form>
+</div>
+
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Número</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Recibo</th>
+                <th class="text-end">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sale in Model.Items)
+            {
+                <tr>
+                    <td>@sale.Number</td>
+                    <td>@sale.CustomerName</td>
+                    <td>@sale.SaleDateUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@sale.Status</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(sale.ReceiptFileName))
+                        {
+                            <a href="@Url.Content($"~/recibos/{sale.ReceiptFileName}")" target="_blank" rel="noopener">Descargar</a>
+                        }
+                        else
+                        {
+                            <span class="muted">Sin recibo</span>
+                        }
+                    </td>
+                    <td class="text-end">@sale.Total.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

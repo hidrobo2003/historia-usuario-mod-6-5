@@ -1,0 +1,38 @@
+@page
+@model Firmeza.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Ingresar";
+}
+
+<div class="form-card" style="max-width: 520px;">
+    <h1 class="h3 mb-3">Ingresar</h1>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <p class="error">@Model.ErrorMessage</p>
+    }
+
+    <form method="post" class="stack">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div>
+            <label asp-for="Input.Email" class="form-label"></label>
+            <input asp-for="Input.Email" class="form-control" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" type="password" class="form-control" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-check">
+            <input asp-for="Input.RememberMe" class="form-check-input" />
+            <label asp-for="Input.RememberMe" class="form-check-label">Recordarme</label>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Entrar</button>
+        </div>
+    </form>
+</div>

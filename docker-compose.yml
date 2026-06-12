@@ -1,0 +1,89 @@
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Firmeza.Tests/Dockerfile
+    restart: "no"
+
+  db:
+    image: postgres:16-alpine
+    depends_on:
+      tests:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: FirmezaDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - firmeza-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d FirmezaDb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: Firmeza.Api/Dockerfile
+    depends_on:
+      tests:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=FirmezaDb;Username=postgres;Password=postgres
+      Jwt__Issuer: Firmeza.Api
+      Jwt__Audience: Firmeza.Clients
+      Jwt__SigningKey: CHANGE_ME_TO_A_LONG_RANDOM_SECRET_KEY_32_CHARS_MINIMUM
+      Jwt__ExpirationMinutes: 120
+      Smtp__Host: ""
+      Smtp__Port: "587"
+      Smtp__Username: ""
+      Smtp__Password: ""
+      Smtp__FromEmail: ""
+      Smtp__FromName: Firmeza
+      Smtp__EnableSsl: "true"
+    ports:
+      - "5101:8080"
+
+  admin:
+    build:
+      context: .
+      dockerfile: Firmeza/Dockerfile
+    depends_on:
+      tests:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=FirmezaDb;Username=postgres;Password=postgres
+      SeedAdmin__Enabled: "true"
+      SeedAdmin__Email: admin@firmeza.local
+      SeedAdmin__Password: Admin123!
+      SeedAdmin__FullName: Administrador General
+    ports:
+      - "5201:8080"
+
+  client:
+    build:
+      context: .
+      dockerfile: Firmeza.Frontend/Dockerfile
+    depends_on:
+      tests:
+        condition: service_completed_successfully
+      api:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Api__BaseUrl: http://localhost:5101
+    ports:
+      - "5202:8080"
+
+volumes:
+  firmeza-db-data:

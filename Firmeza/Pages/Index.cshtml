@@ -1,0 +1,42 @@
+@page
+@model Firmeza.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-card mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h1 class="h3 mb-1">Dashboard administrativo</h1>
+            <div class="muted">Resumen operativo del negocio.</div>
+        </div>
+        <div class="actions">
+            <a class="btn btn-primary" asp-page="/Admin/Products/Index">Productos</a>
+            <a class="btn btn-outline-primary" asp-page="/Admin/Customers/Index">Clientes</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="muted">Productos</div>
+            <div class="display-6 fw-semibold">@Model.Dashboard.ProductCount</div>
+            <div class="muted">Catálogo activo y listo para mantenimiento.</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="muted">Clientes</div>
+            <div class="display-6 fw-semibold">@Model.Dashboard.CustomerCount</div>
+            <div class="muted">Clientes administrados desde el panel.</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="muted">Ventas</div>
+            <div class="display-6 fw-semibold">@Model.Dashboard.SaleCount</div>
+            <div class="muted">Base de ventas y detalle preparada.</div>
+        </div>
+    </div>
+</div>

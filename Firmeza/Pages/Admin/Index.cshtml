@@ -1,0 +1,34 @@
+@page
+@model Firmeza.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Administración";
+}
+
+<div class="page-card mb-3">
+    <h1 class="h3 mb-1">Administración</h1>
+    <p class="muted mb-0">Panel interno para control de catálogo, clientes y ventas.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="muted">Productos</div>
+            <div class="display-6 fw-semibold">@Model.Dashboard.ProductCount</div>
+            <a class="btn btn-sm btn-outline-primary mt-2" asp-page="/Admin/Products/Index">Abrir</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="muted">Clientes</div>
+            <div class="display-6 fw-semibold">@Model.Dashboard.CustomerCount</div>
+            <a class="btn btn-sm btn-outline-primary mt-2" asp-page="/Admin/Customers/Index">Abrir</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <div class="muted">Ventas</div>
+            <div class="display-6 fw-semibold">@Model.Dashboard.SaleCount</div>
+            <a class="btn btn-sm btn-outline-primary mt-2" asp-page="/Admin/Sales/Index">Abrir</a>
+        </div>
+    </div>
+</div>

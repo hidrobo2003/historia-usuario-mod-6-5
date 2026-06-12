@@ -1,0 +1,196 @@
+@page
+@model Firmeza.Pages.Admin.Sales.CreateModel
+@{
+    ViewData["Title"] = "Nueva venta";
+}
+
+<div class="page-card mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h1 class="h3 mb-1">Nueva venta</h1>
+            <div class="muted">Registre la venta y genere el recibo PDF automáticamente.</div>
+        </div>
+        <div class="actions">
+            <a class="btn btn-outline-secondary" asp-page="./Index">Volver a ventas</a>
+        </div>
+    </div>
+</div>
+
+<div class="form-card">
+    <form method="post" class="stack" id="sale-form">
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.CustomerId" class="form-label">Cliente</label>
+                <select asp-for="Input.CustomerId" class="form-select">
+                    <option value="">Seleccione un cliente</option>
+                    @foreach (var customer in Model.Customers)
+                    {
+                        <option value="@customer.Id">@customer.BusinessName (@customer.DocumentNumber)</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.CustomerId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="min-width: 280px;">Producto</th>
+                        <th style="width: 120px;" class="text-end">Cantidad</th>
+                        <th style="width: 140px;" class="text-end">Descuento</th>
+                        <th style="width: 140px;" class="text-end">Total línea</th>
+                        <th style="width: 80px;"></th>
+                    </tr>
+                </thead>
+                <tbody id="sale-lines">
+                    @for (var index = 0; index < Model.Input.Items.Count; index++)
+                    {
+                        var line = Model.Input.Items[index];
+                        <tr data-sale-line>
+                            <td>
+                                <select class="form-select product-select" name="Input.Items[@index].ProductId">
+                                    <option value="">Seleccione un producto</option>
+                                    @foreach (var product in Model.Products)
+                                    {
+                                        <option value="@product.Id" data-price="@product.UnitPrice.ToString("0.00", CultureInfo.InvariantCulture)" selected="@(line.ProductId == product.Id ? "selected" : null)">
+                                            @product.Name (@product.Sku)
+                                        </option>
+                                    }
+                                </select>
+                            </td>
+                            <td>
+                                <input class="form-control quantity-input" name="Input.Items[@index].Quantity" type="number" step="0.01" min="0" value="@line.Quantity" />
+                            </td>
+                            <td>
+                                <input class="form-control discount-input" name="Input.Items[@index].Discount" type="number" step="0.01" min="0" value="@line.Discount" />
+                            </td>
+                            <td class="text-end fw-semibold line-total">0.00</td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-sm btn-outline-danger remove-line">Quitar</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <button type="button" class="btn btn-outline-secondary" id="add-line">Agregar producto</button>
+            <div class="text-end">
+                <div class="muted">Subtotal / IVA / Total se calculan al guardar.</div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Registrar venta</button>
+            <a class="btn btn-outline-secondary" asp-page="./Index">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<template id="sale-line-template">
+    <tr data-sale-line>
+        <td>
+            <select class="form-select product-select" name="Input.Items[__INDEX__].ProductId">
+                <option value="">Seleccione un producto</option>
+                @foreach (var product in Model.Products)
+                {
+                    <option value="@product.Id" data-price="@product.UnitPrice.ToString("0.00", CultureInfo.InvariantCulture)">
+                        @product.Name (@product.Sku)
+                    </option>
+                }
+            </select>
+        </td>
+        <td>
+            <input class="form-control quantity-input" name="Input.Items[__INDEX__].Quantity" type="number" step="0.01" min="0" value="1" />
+        </td>
+        <td>
+            <input class="form-control discount-input" name="Input.Items[__INDEX__].Discount" type="number" step="0.01" min="0" value="0" />
+        </td>
+        <td class="text-end fw-semibold line-total">0.00</td>
+        <td class="text-end">
+            <button type="button" class="btn btn-sm btn-outline-danger remove-line">Quitar</button>
+        </td>
+    </tr>
+</template>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const tbody = document.getElementById('sale-lines');
+            const template = document.getElementById('sale-line-template');
+            const addButton = document.getElementById('add-line');
+            const numberFormatter = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            function parseNumber(value) {
+                if (!value) {
+                    return 0;
+                }
+                return Number(value.toString().replace(',', '.')) || 0;
+            }
+
+            function updateRow(row) {
+                const select = row.querySelector('.product-select');
+                const quantity = parseNumber(row.querySelector('.quantity-input').value);
+                const discount = parseNumber(row.querySelector('.discount-input').value);
+                const selectedOption = select.selectedOptions[0];
+                const price = parseNumber(selectedOption?.dataset.price);
+                const total = Math.max(0, price * quantity - discount);
+                row.querySelector('.line-total').textContent = numberFormatter.format(total);
+            }
+
+            function updateAllTotals() {
+                let grandTotal = 0;
+                tbody.querySelectorAll('[data-sale-line]').forEach(row => {
+                    const select = row.querySelector('.product-select');
+                    const quantity = parseNumber(row.querySelector('.quantity-input').value);
+                    const discount = parseNumber(row.querySelector('.discount-input').value);
+                    const selectedOption = select.selectedOptions[0];
+                    const price = parseNumber(selectedOption?.dataset.price);
+                    const total = Math.max(0, price * quantity - discount);
+                    row.querySelector('.line-total').textContent = numberFormatter.format(total);
+                    grandTotal += total;
+                });
+            }
+
+            function reindexRows() {
+                const rows = tbody.querySelectorAll('[data-sale-line]');
+                rows.forEach((row, index) => {
+                    row.querySelectorAll('[name]').forEach(input => {
+                        input.name = input.name.replace(/Input\.Items\[\d+\]/, `Input.Items[${index}]`);
+                    });
+                });
+            }
+
+            function bindRow(row) {
+                row.querySelector('.product-select').addEventListener('change', () => updateRow(row));
+                row.querySelector('.quantity-input').addEventListener('input', () => updateRow(row));
+                row.querySelector('.discount-input').addEventListener('input', () => updateRow(row));
+                row.querySelector('.remove-line').addEventListener('click', () => {
+                    row.remove();
+                    reindexRows();
+                    updateAllTotals();
+                });
+                updateRow(row);
+            }
+
+            addButton.addEventListener('click', () => {
+                const index = tbody.querySelectorAll('[data-sale-line]').length;
+                const html = template.innerHTML.replaceAll('__INDEX__', index);
+                const wrapper = document.createElement('tbody');
+                wrapper.innerHTML = html.trim();
+                const row = wrapper.firstElementChild;
+                tbody.appendChild(row);
+                bindRow(row);
+                updateAllTotals();
+            });
+
+            tbody.querySelectorAll('[data-sale-line]').forEach(bindRow);
+            updateAllTotals();
+        })();
+    </script>
+}

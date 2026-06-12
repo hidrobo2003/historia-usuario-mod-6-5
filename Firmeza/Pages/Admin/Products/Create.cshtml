@@ -1,0 +1,47 @@
+@page
+@model Firmeza.Pages.Admin.Products.CreateModel
+@{
+    ViewData["Title"] = "Nuevo producto";
+}
+
+<div class="form-card" style="max-width: 760px;">
+    <h1 class="h3 mb-3">Nuevo producto</h1>
+    <form method="post" class="stack">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+        <div>
+            <label asp-for="Input.Sku" class="form-label"></label>
+            <input asp-for="Input.Sku" class="form-control" />
+            <span asp-validation-for="Input.Sku" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Input.Description" class="form-label"></label>
+            <textarea asp-for="Input.Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Input.Description" class="text-danger"></span>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.UnitPrice" class="form-label"></label>
+                <input asp-for="Input.UnitPrice" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Input.UnitPrice" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Stock" class="form-label"></label>
+                <input asp-for="Input.Stock" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Input.Stock" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-check">
+            <input asp-for="Input.IsActive" class="form-check-input" />
+            <label asp-for="Input.IsActive" class="form-check-label">Activo</label>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a class="btn btn-outline-secondary" asp-page="./Index">Cancelar</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,65 @@
+@page "{id:int}"
+@model Firmeza.Pages.Admin.Customers.EditModel
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<div class="form-card" style="max-width: 760px;">
+    <h1 class="h3 mb-3">Editar cliente</h1>
+    <form method="post" class="stack">
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div>
+            <label asp-for="Input.DocumentNumber" class="form-label"></label>
+            <input asp-for="Input.DocumentNumber" class="form-control" />
+            <span asp-validation-for="Input.DocumentNumber" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Input.BusinessName" class="form-label"></label>
+            <input asp-for="Input.BusinessName" class="form-control" />
+            <span asp-validation-for="Input.BusinessName" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Input.ContactName" class="form-label"></label>
+            <input asp-for="Input.ContactName" class="form-control" />
+            <span asp-validation-for="Input.ContactName" class="text-danger"></span>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.Email" class="form-label"></label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Phone" class="form-label"></label>
+                <input asp-for="Input.Phone" class="form-control" />
+                <span asp-validation-for="Input.Phone" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.AgeText" class="form-label">Edad del contacto</label>
+                <input asp-for="Input.AgeText" class="form-control" inputmode="numeric" />
+                <span asp-validation-for="Input.AgeText" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Address" class="form-label"></label>
+                <textarea asp-for="Input.Address" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Input.Address" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-check">
+            <input asp-for="Input.IsActive" class="form-check-input" />
+            <label asp-for="Input.IsActive" class="form-check-label">Activo</label>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a class="btn btn-outline-secondary" asp-page="./Index">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

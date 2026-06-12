@@ -1,0 +1,11 @@
+@page
+@model Firmeza.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Acceso denegado";
+}
+
+<div class="form-card" style="max-width: 540px;">
+    <h1 class="h3 mb-3">Acceso denegado</h1>
+    <p class="mb-3">Su cuenta no tiene permisos para entrar al panel Razor. Los clientes deben usar la capa web correspondiente.</p>
+    <a class="btn btn-primary" asp-page="/Account/Login">Volver al ingreso</a>
+</div>
